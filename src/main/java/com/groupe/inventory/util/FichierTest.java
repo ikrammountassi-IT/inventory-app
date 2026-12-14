@@ -16,21 +16,16 @@ import org.junit.jupiter.api.io.TempDir;
 class FichiersTest {
 
     @Test
-    void csv_contientEnTeteEtLignes(@TempDir Path dossier)
-            throws IOException {
-
+    void csv_contientEnTeteEtLignes(@TempDir Path dossier) throws IOException {
         Path f = dossier.resolve("produits.csv");
 
         Produit p = new ProduitElectronique(
-            "Souris", 120, 10, 3,
-            new Fournisseur("Tech", "", ""), 24
-        );
+                "Souris", 120, 10, 3,
+                new Fournisseur("Tech", "", ""), 24);
 
         CsvExporter.exporter(List.of(new ProduitExport(p)), f);
 
-        List<String> lignes = Files.readAllLines(
-            f, StandardCharsets.UTF_8
-        );
+        List<String> lignes = Files.readAllLines(f, StandardCharsets.UTF_8);
 
         assertEquals(2, lignes.size());
         assertTrue(lignes.get(0).contains("Nom"));
@@ -38,49 +33,33 @@ class FichiersTest {
     }
 
     @Test
-    void csv_echappeLesPointsVirgules(@TempDir Path dossier)
-            throws IOException {
-
+    void csv_echappeLesPointsVirgules(@TempDir Path dossier) throws IOException {
         Path f = dossier.resolve("p.csv");
 
-        Produit p = new ProduitElectronique(
-            "A;B", 1, 1, 1, null, 1
-        );
+        Produit p = new ProduitElectronique("A;B", 1, 1, 1, null, 1);
 
         CsvExporter.exporter(List.of(new ProduitExport(p)), f);
 
-        assertTrue(
-            Files.readString(f, StandardCharsets.UTF_8)
-                .contains("\"A;B\"")
-        );
+        assertTrue(Files.readString(f, StandardCharsets.UTF_8).contains("\"A;B\""));
     }
 
     @Test
     void serialisation_aller_retour() throws Exception {
-
         Fournisseur tech = new Fournisseur("Tech", "", "");
 
         ProduitSauvegarde s = ProduitSauvegarde.de(
-            new ProduitElectronique(
-                "Souris", 120, 10, 3, tech, 24
-            )
-        );
+                new ProduitElectronique("Souris", 120, 10, 3, tech, 24));
 
         ByteArrayOutputStream octets = new ByteArrayOutputStream();
 
-        try (ObjectOutputStream out =
-                new ObjectOutputStream(octets)) {
-
+        try (ObjectOutputStream out = new ObjectOutputStream(octets)) {
             out.writeObject(s);
         }
 
         ProduitSauvegarde lu;
 
-        try (ObjectInputStream in =
-                new ObjectInputStream(
-                    new ByteArrayInputStream(octets.toByteArray())
-                )) {
-
+        try (ObjectInputStream in = new ObjectInputStream(
+                new ByteArrayInputStream(octets.toByteArray()))) {
             lu = (ProduitSauvegarde) in.readObject();
         }
 
