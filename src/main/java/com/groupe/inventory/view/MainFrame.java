@@ -19,7 +19,8 @@ public class MainFrame extends JFrame {
         onglets.addTab("Alertes", new AlertePanel());
         if (utilisateur.getRole() == Role.ADMIN) {
             onglets.addTab("Fournisseurs", new FournisseurPanel());
-            // MEMBRE 3 : ajouter ici les onglets "Commandes" et "Tableau de bord"
+            onglets.addTab("Commandes", new CommandePanel());
+            onglets.addTab("Tableau de bord", new TableauDeBordPanel());
         }
         // Recharge l'écran quand on change d'onglet
         onglets.addChangeListener(e -> {
@@ -28,7 +29,8 @@ public class MainFrame extends JFrame {
             else if (c instanceof MouvementPanel m) m.charger();
             else if (c instanceof AlertePanel a) a.charger();
             else if (c instanceof FournisseurPanel f) f.charger();
-            // MEMBRE 3 : ajouter ici les lignes pour ses panneaux
+            else if (c instanceof BonCommandePanel b) b.charger();
+            else if (c instanceof DashboardPanel d) d.charger();
         });
         JMenuBar barre = new JMenuBar();
         JMenu compte = new JMenu("Compte");
