@@ -43,8 +43,9 @@ public class ProduitDialog extends JDialog {
         this.controller = controller;
         this.existant = existant;
 
-        type.addItem(Categorie.ALIMENTAIRE);
-        type.addItem(Categorie.ELECTRONIQUE);
+        for (Categorie categorie : Categorie.values()) {
+    type.addItem(categorie);
+}
         for (Fournisseur f : controller.fournisseurs()) fournisseur.addItem(f);
         type.addActionListener(e -> majLabelExtra());
 
